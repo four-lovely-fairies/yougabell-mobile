@@ -38,7 +38,7 @@ Google은 Android에서 `@react-native-google-signin/google-signin`으로 ID Tok
 - **`expo-secure-store`** — 토큰 보관. AsyncStorage는 시크릿 저장에 안 쓴다.
 - **`@react-native-google-signin/google-signin`** — Android 네이티브 Google 로그인과 ID Token 발급.
 - **`expo-apple-authentication` / `expo-auth-session` / `expo-web-browser`** — iOS Google 및 플랫폼별 Apple OAuth 흐름.
-- **`expo-splash-screen`** — WebView가 첫 화면을 로드할 때까지 네이티브 스플래시를 유지해 중간 앱 로딩 화면을 건너뛴다.
+- **`expo-splash-screen`** — 네이티브 스플래시는 보라 배경에 투명 이미지(`splash-blank.png`)만 띄우고, 곧바로 `webview/animated-splash.tsx`가 같은 배경 위에서 워드마크(`splash-icon.png`를 조각내 사용)를 디졸브로 보여준다. 2초가 지나고 첫 WebView 로드가 끝나면 사라진다(최대 8초). 기기의 "동작 줄이기"가 켜져 있으면 애니메이션 없이 바로 보여준다.
 
 ## 시작하기
 

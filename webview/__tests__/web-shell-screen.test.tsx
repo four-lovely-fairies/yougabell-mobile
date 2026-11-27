@@ -97,13 +97,14 @@ jest.mock("react-native-webview", () => ({
 }));
 
 describe("WebShellScreen", () => {
-  it("WebView 로드 완료 시 네이티브 스플래시를 숨긴다", async () => {
+  it("애니메이션 스플래시가 뜨면 네이티브 스플래시를 숨긴다", async () => {
     const SplashScreen = jest.requireMock("expo-splash-screen") as {
       hideAsync: jest.Mock;
     };
 
     render(<WebShellScreen />);
 
+    expect(screen.getByTestId("animated-splash")).toBeTruthy();
     await waitFor(() => {
       expect(SplashScreen.hideAsync).toHaveBeenCalled();
     });

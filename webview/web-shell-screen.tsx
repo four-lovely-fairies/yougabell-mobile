@@ -38,6 +38,7 @@ import {
   parseWebToNativeMessage,
 } from "./webview-bridge";
 import { finishNativeHome } from "../modules/native-startup";
+import { AnimatedSplash } from "./animated-splash";
 
 type WebShellPhase = "loading" | "ready" | "error";
 
@@ -70,6 +71,9 @@ export function WebShellScreen() {
   const startupInvalidReason = useRef<string | null>(null);
   const startupFinished = useRef(false);
   const [phase, setPhase] = useState<WebShellPhase>("loading");
+  // 앱 실행 직후 한 번만 보여주는 애니메이션 스플래시. 첫 WebView 로드가 끝나야 내려간다.
+  const [splashVisible, setSplashVisible] = useState(true);
+  const [webSettled, setWebSettled] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [startPath, setStartPath] = useState<string | null>(null);
   const source = useWebviewSource(startPath ?? "/mobile-entry");
@@ -354,11 +358,11 @@ export function WebShellScreen() {
             setPhase("ready");
           }}
           onLoadEnd={() => {
-            hideSplashScreen();
+            setWebSettled(true);
           }}
           onError={() => {
             setPhase("error");
-            hideSplashScreen();
+            setWebSettled(true);
           }}
           onMessage={(event) => {
             void handleWebMessage(event);
@@ -376,6 +380,14 @@ export function WebShellScreen() {
             <Text style={styles.buttonLabel}>다시 시도</Text>
           </Pressable>
         </View>
+      ) : null}
+
+      {splashVisible ? (
+        <AnimatedSplash
+          ready={webSettled}
+          onShown={hideSplashScreen}
+          onFinish={() => setSplashVisible(false)}
+        />
       ) : null}
     </View>
   );
