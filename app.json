@@ -2,6 +2,7 @@
   "expo": {
     "name": "yougabell",
     "slug": "yougabell-mobile",
+    "owner": "yougabells-team",
     "version": "1.1.6",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -54,10 +55,16 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {}
+      "router": {},
+      "eas": {
+        "projectId": "c5d603a9-fe30-416c-8eb9-f3358e512525"
+      }
     },
     "runtimeVersion": {
       "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/c5d603a9-fe30-416c-8eb9-f3358e512525"
     }
   }
 }

@@ -110,7 +110,7 @@ pnpm eas:update:prod --message "<배포 요약>"
 
 외부 콘솔 설정은 별도로 필요하다.
 
-- EAS 프로젝트 `9799d873-0611-40c3-a6df-a1c918afa0a3`에 Android FCM v1
+- EAS 프로젝트 `c5d603a9-fe30-416c-8eb9-f3358e512525`(`@yougabells-team/yougabell-mobile`)에 Android FCM v1
   credential을 연결한다.
 - iOS는 Apple Developer에서 Push Notifications capability와 APNs key를 준비하고
   EAS credentials에 연결한다.
