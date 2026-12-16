@@ -19,6 +19,11 @@ import {
   signOutFromGoogleIfNative,
 } from "../auth/google-sign-in";
 import {
+  NativeKakaoSignInCancelledError,
+  NativeKakaoSignInError,
+  signInWithKakao,
+} from "../auth/kakao-sign-in";
+import {
   getMobileSupabaseClient,
   getMobileSupabaseConfigError,
 } from "../auth/supabase-client";
@@ -262,6 +267,33 @@ export function WebShellScreen() {
           webViewRef.current?.injectJavaScript(
             buildNativeMessageScript({
               type: "NATIVE_APPLE_SIGN_IN_ERROR",
+              payload: { message: messageText },
+            }),
+          );
+        }
+        return;
+      case "REQUEST_NATIVE_KAKAO_SIGN_IN":
+        try {
+          await signInWithKakao();
+          await reloadWebEntry();
+        } catch (error) {
+          if (error instanceof NativeKakaoSignInCancelledError) {
+            webViewRef.current?.injectJavaScript(
+              buildNativeMessageScript({
+                type: "NATIVE_KAKAO_SIGN_IN_CANCELLED",
+              }),
+            );
+            return;
+          }
+
+          const messageText =
+            error instanceof NativeKakaoSignInError
+              ? error.message
+              : "카카오 로그인에 실패했습니다. 다시 시도해 주세요.";
+
+          webViewRef.current?.injectJavaScript(
+            buildNativeMessageScript({
+              type: "NATIVE_KAKAO_SIGN_IN_ERROR",
               payload: { message: messageText },
             }),
           );
