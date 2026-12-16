@@ -33,6 +33,12 @@ jest.mock("../../auth/google-sign-in", () => ({
   NativeGoogleSignInError: class NativeGoogleSignInError extends Error {},
 }));
 
+jest.mock("../../auth/kakao-sign-in", () => ({
+  signInWithKakao: jest.fn(),
+  NativeKakaoSignInCancelledError: class NativeKakaoSignInCancelledError extends Error {},
+  NativeKakaoSignInError: class NativeKakaoSignInError extends Error {},
+}));
+
 jest.mock("../../auth/apple-sign-in", () => ({
   signInWithApple: jest.fn(),
   NativeAppleSignInCancelledError: class NativeAppleSignInCancelledError extends Error {},
